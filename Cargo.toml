@@ -1,0 +1,12 @@
+[package]
+name = "intel8080"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "intel8080"
+path = "src/lib.rs"
+
+[[bin]]
+name = "intel8080-demo"
+path = "src/main.rs"

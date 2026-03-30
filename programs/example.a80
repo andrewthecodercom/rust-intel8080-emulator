@@ -1,0 +1,51 @@
+; Intel 8080 Assembly - Register Demonstration
+; Loads values into all accessible registers
+
+        ORG     0100H       ; Start at address 0100H (CP/M convention)
+
+START:
+        ; --- General Purpose Registers ---
+        MVI     A, 0AAH     ; Load 0xAA into Accumulator (A)
+        MVI     B, 0BBH     ; Load 0xBB into Register B
+        MVI     C, 0CCH     ; Load 0xCC into Register C
+        MVI     D, 0DDH     ; Load 0xDD into Register D
+        MVI     E, 0EEH     ; Load 0xEE into Register E
+        MVI     H, 011H     ; Load 0x11 into Register H
+        MVI     L, 022H     ; Load 0x22 into Register L
+
+        ; --- Register Pair Operations ---
+        ; BC pair now holds 0xBBCC
+        ; DE pair now holds 0xDDEE
+        ; HL pair now holds 0x1122 (used as memory pointer)
+
+        ; --- Move between registers ---
+        MOV     B, A        ; Copy A (0xAA) into B
+        MOV     C, B        ; Copy B (0xAA) into C
+
+        ; --- Stack Pointer ---
+        LXI     SP, 0200H   ; Load Stack Pointer with 0x0200
+
+        ; --- Use HL as a 16-bit pointer ---
+        LXI     H, 0150H    ; Load HL with address 0x0150
+        MVI     M, 055H     ; Store 0x55 into memory at address HL (0x0150)
+        MOV     A, M        ; Load A from memory at HL — A = 0x55
+
+        ; --- Arithmetic to show A is live ---
+        ADI     011H        ; Add 0x11 to A — A = 0x66
+        INR     B           ; Increment B
+        DCR     C           ; Decrement C
+
+        ; --- Push/Pop to show SP and register pairs work ---
+        PUSH    B           ; Push BC onto stack
+        PUSH    D           ; Push DE onto stack
+        POP     H           ; Pop into HL (HL now = old DE = 0xDDEE)
+        POP     D           ; Pop into DE (DE now = old BC)
+
+        ; --- Program Counter (PC) demo via jump ---
+        JMP     DONE        ; Jump to DONE (exercises the PC)
+
+        NOP                 ; This is skipped
+
+DONE:
+        HLT                 ; Halt — all registers have been touched
+
