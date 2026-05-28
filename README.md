@@ -181,14 +181,8 @@ This emulator aims for cycle-accurate Intel 8080 behavior. It does not implement
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
-
-Copyright (c) 2026 Andrew S Erwin
+MIT, see [LICENSE](LICENSE).
 
 ## Contributing
 
-Contributions welcome! Please:
-1. Follow existing code style and patterns
-2. Add tests for new functionality
-3. Ensure all tests pass before submitting
-4. Run formatting and linting tools
+PRs welcome. Please open an issue first for major changes.
